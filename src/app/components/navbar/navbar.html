@@ -1,0 +1,12 @@
+<mat-toolbar color="primary" class="navbar">
+  <span class="navbar-title">{{ title }}</span>
+  <span class="spacer"></span>
+  <button mat-button routerLink="/tasks" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+    <mat-icon>task</mat-icon>
+    Tasks
+  </button>
+  <button mat-button routerLink="/add-task" routerLinkActive="active">
+    <mat-icon>add</mat-icon>
+    New Task
+  </button>
+</mat-toolbar>

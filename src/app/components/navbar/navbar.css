@@ -1,0 +1,35 @@
+:host {
+  display: block !important;
+}
+
+mat-toolbar {
+  background-color: #1976d2 !important;
+  color: white !important;
+}
+
+.navbar {
+  display: flex !important;
+  align-items: center !important;
+  width: 100% !important;
+}
+
+.navbar-title {
+  font-size: 20px !important;
+  font-weight: 600 !important;
+  margin: 0 !important;
+  color: white !important;
+}
+
+.spacer {
+  flex: 1 1 auto !important;
+}
+
+button[mat-button] {
+  color: white !important;
+  margin-left: 8px !important;
+}
+
+button[mat-button].active {
+  background-color: rgba(255, 255, 255, 0.2) !important;
+  font-weight: 600 !important;
+}

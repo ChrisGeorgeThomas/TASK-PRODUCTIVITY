@@ -1,0 +1,168 @@
+.detail-container {
+  max-width: 800px;
+  margin: 32px auto;
+  padding: 0 16px;
+}
+
+mat-card {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+mat-card-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #eee;
+}
+
+.back-button {
+  flex-shrink: 0;
+}
+
+.header-content {
+  flex: 1;
+}
+
+mat-card-title {
+  font-size: 28px;
+  font-weight: 600;
+  margin: 0;
+  word-break: break-word;
+}
+
+mat-card-subtitle {
+  margin-top: 8px;
+  color: #999;
+  font-size: 14px;
+}
+
+.status-section {
+  margin-bottom: 32px;
+}
+
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.detail-item label {
+  font-weight: 600;
+  font-size: 12px;
+  color: #666;
+  text-transform: uppercase;
+}
+
+.priority-badge {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 4px;
+  color: white;
+  font-size: 13px;
+  font-weight: 500;
+  width: fit-content;
+}
+
+.category {
+  display: inline-block;
+  padding: 6px 12px;
+  background-color: #e3f2fd;
+  border-radius: 4px;
+  color: #1976d2;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.due-date {
+  display: inline-block;
+  font-size: 14px;
+  color: #333;
+}
+
+.description-section {
+  margin-bottom: 32px;
+}
+
+.description-section h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0 0 12px 0;
+  color: #333;
+}
+
+.description-section p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #666;
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.info-section {
+  display: flex;
+  gap: 16px;
+  padding: 16px;
+  background-color: #f5f5f5;
+  border-radius: 4px;
+  margin-bottom: 24px;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #666;
+}
+
+mat-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}
+
+mat-card-actions {
+  display: flex;
+  gap: 12px;
+  padding: 16px 0;
+}
+
+button {
+  flex: 1;
+  max-width: 200px;
+}
+
+.no-task {
+  max-width: 500px;
+  margin: 100px auto;
+  padding: 0 16px;
+}
+
+.no-task mat-card-content {
+  text-align: center;
+  padding: 48px 16px;
+}
+
+.error-icon {
+  font-size: 64px;
+  width: 64px;
+  height: 64px;
+  color: #f44336;
+  margin: 0 auto 16px;
+}
+
+.no-task p {
+  font-size: 18px;
+  color: #666;
+  margin-bottom: 24px;
+}
