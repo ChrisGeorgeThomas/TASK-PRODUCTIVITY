@@ -12,6 +12,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatCardModule } from '@angular/material/card';
 import { CommonModule } from '@angular/common';
+import { TaskList } from '../task-list/task-list';
 
 @Component({
   selector: 'app-task-form',
@@ -25,7 +26,8 @@ import { CommonModule } from '@angular/common';
     MatNativeDateModule,
     MatButtonModule,
     MatIconModule,
-    MatCardModule
+    MatCardModule,
+    TaskList
   ],
   templateUrl: './task-form.html',
   styleUrl: './task-form.css',

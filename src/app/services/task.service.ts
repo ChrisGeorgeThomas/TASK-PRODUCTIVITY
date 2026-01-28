@@ -4,7 +4,55 @@ import { Task } from '../models/task.model';
 
 @Injectable({ providedIn: 'root' })
 export class TaskService {
-  private tasks: Task[] = JSON.parse(localStorage.getItem('tasks') || '[]');
+  private mockTasks: Task[] = [
+    {
+      id: 1,
+      title: 'Complete Project Proposal',
+      description: 'Finish and submit the Q1 project proposal to the team lead',
+      status: 'In Progress',
+      priority: 'High',
+      dueDate: '2026-02-15',
+      category: 'Work'
+    },
+    {
+      id: 2,
+      title: 'Buy Groceries',
+      description: 'Milk, eggs, bread, and vegetables',
+      status: 'Pending',
+      priority: 'Medium',
+      dueDate: '2026-01-30',
+      category: 'Shopping'
+    },
+    {
+      id: 3,
+      title: 'Doctor Appointment',
+      description: 'Annual checkup with Dr. Smith',
+      status: 'Pending',
+      priority: 'High',
+      dueDate: '2026-02-10',
+      category: 'Health'
+    },
+    {
+      id: 4,
+      title: 'Review Code Pull Requests',
+      description: 'Review and approve pending PRs from team members',
+      status: 'Pending',
+      priority: 'Medium',
+      dueDate: '2026-01-29',
+      category: 'Work'
+    },
+    {
+      id: 5,
+      title: 'Pay Monthly Bills',
+      description: 'Electricity, internet, and insurance payments',
+      status: 'Completed',
+      priority: 'High',
+      dueDate: '2026-01-28',
+      category: 'Finance'
+    }
+  ];
+
+  private tasks: Task[] = JSON.parse(localStorage.getItem('tasks') || JSON.stringify(this.mockTasks));
   private tasksSubject = new BehaviorSubject<Task[]>(this.tasks);
   public tasks$ = this.tasksSubject.asObservable();
   private nextId = this.getNextId();
