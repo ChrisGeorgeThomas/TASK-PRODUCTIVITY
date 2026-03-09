@@ -1,35 +1,74 @@
-:host {
-  display: block !important;
-}
-
 mat-toolbar {
-  background-color: #1976d2 !important;
+  background: linear-gradient(90deg, #667eea 0%, #764ba2 50%, #f97316 100%) !important;
   color: white !important;
+  box-shadow: 0 4px 20px rgba(102, 126, 234, 0.3);
+  position: sticky;
+  top: 0;
+  z-index: 120;
+  backdrop-filter: blur(10px);
+  animation: gradientShift 6s ease infinite;
 }
 
-.navbar {
-  display: flex !important;
-  align-items: center !important;
-  width: 100% !important;
+@keyframes gradientShift {
+  0%, 100% { background: linear-gradient(90deg, #667eea 0%, #764ba2 50%, #f97316 100%); }
+  50% { background: linear-gradient(90deg, #764ba2 0%, #f97316 50%, #667eea 100%); }
 }
 
-.navbar-title {
-  font-size: 20px !important;
-  font-weight: 600 !important;
-  margin: 0 !important;
-  color: white !important;
+mat-toolbar span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
-.spacer {
-  flex: 1 1 auto !important;
+mat-toolbar button {
+  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  margin: 0 8px;
 }
 
-button[mat-button] {
-  color: white !important;
-  margin-left: 8px !important;
+mat-toolbar button mat-icon {
+  margin-right: 4px;
 }
+
+mat-toolbar button:hover {
+  background-color: rgba(255, 255, 255, 0.06);
+  transform: translateY(-1px);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  mat-toolbar {
+    font-size: 14px;
+  }
+
+  mat-toolbar button {
+    font-size: 11px;
+    margin: 0 4px;
+    padding: 4px 8px;
+  }
+
+  mat-toolbar button mat-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+  }
+}
+
 
 button[mat-button].active {
-  background-color: rgba(255, 255, 255, 0.2) !important;
+  background-color: rgba(255, 255, 255, 0.08) !important;
   font-weight: 600 !important;
+}
+
+/* Theme-sensitive toolbar colors */
+:root:not(.dark-theme) mat-toolbar {
+  background: linear-gradient(90deg, var(--primary), color-mix(in srgb, var(--primary) 85%, white 15%));
+  color: white;
+}
+
+.dark-theme mat-toolbar {
+  background: linear-gradient(90deg, rgba(20,40,60,0.9), rgba(10,20,30,0.9));
+  color: var(--text-primary);
 }

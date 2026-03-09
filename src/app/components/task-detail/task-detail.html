@@ -1,18 +1,21 @@
 <div class="detail-container" *ngIf="task; else noTask">
-  <mat-card>
+  <mat-card [appHighlightOverdue]="task" [appHighlightPriority]="task">
     <mat-card-header>
       <button mat-icon-button (click)="goBack()" class="back-button">
         <mat-icon>arrow_back</mat-icon>
       </button>
       <div class="header-content">
         <mat-card-title>{{ task.title }}</mat-card-title>
-        <mat-card-subtitle>Created Task</mat-card-subtitle>
+        <mat-card-subtitle>Task #{{ task.id }} • Created Task</mat-card-subtitle>
       </div>
     </mat-card-header>
+
+    <mat-divider></mat-divider>
 
     <mat-card-content>
       <!-- Status Update Section -->
       <div class="status-section">
+        <h3>Task Status</h3>
         <mat-form-field appearance="outline">
           <mat-label>Update Status</mat-label>
           <mat-select [value]="task.status" (selectionChange)="updateStatus($event.value)">
@@ -21,6 +24,25 @@
             </mat-option>
           </mat-select>
         </mat-form-field>
+
+        <!-- Completion Progress -->
+        <div class="progress-section" style="margin-top: 20px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+            <span style="font-weight: 500;">Completion Progress</span>
+            <span style="font-size: 14px; color: #666;">{{ getCompletionPercentage() }}%</span>
+          </div>
+          <mat-progress-bar mode="determinate" [value]="getCompletionPercentage()"></mat-progress-bar>
+        </div>
+      </div>
+
+      <mat-divider style="margin: 20px 0;"></mat-divider>
+
+      <!-- Due Date Status -->
+      <div class="due-date-status" *ngIf="task.status !== 'Completed'" [style.backgroundColor]="isOverdue() ? '#ffebee' : '#f5f5f5'" style="padding: 12px; border-radius: 4px; margin-bottom: 20px;">
+        <mat-icon style="vertical-align: middle; margin-right: 8px;">{{ isOverdue() ? 'error' : 'schedule' }}</mat-icon>
+        <span style="color: {{ isOverdue() ? '#d32f2f' : '#666' }}; font-weight: {{ isOverdue() ? '500' : 'normal' }};">
+          {{ getDueDateStatus() }}
+        </span>
       </div>
 
       <!-- Details Grid -->
@@ -34,9 +56,12 @@
 
         <div class="detail-item">
           <label>Priority</label>
-          <span class="priority-badge" [style.backgroundColor]="getPriorityColor(task.priority)">
-            {{ task.priority }}
-          </span>
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <mat-icon [style.color]="getPriorityColor(task.priority)">{{ getPriorityIcon(task.priority) }}</mat-icon>
+            <span class="priority-badge" [style.backgroundColor]="getPriorityColor(task.priority)">
+              {{ task.priority }}
+            </span>
+          </div>
         </div>
 
         <div class="detail-item">
@@ -50,6 +75,8 @@
         </div>
       </div>
 
+      <mat-divider style="margin: 20px 0;"></mat-divider>
+
       <!-- Description Section -->
       <div class="description-section">
         <h3>Description</h3>
@@ -62,8 +89,18 @@
           <mat-icon>tag</mat-icon>
           <span>Task #{{ task.id }}</span>
         </div>
+        <div class="info-item">
+          <mat-icon>category</mat-icon>
+          <span>{{ task.category }}</span>
+        </div>
+        <div class="info-item">
+          <mat-icon>today</mat-icon>
+          <span>{{ task.dueDate | date: 'shortDate' }}</span>
+        </div>
       </div>
     </mat-card-content>
+
+    <mat-divider></mat-divider>
 
     <!-- Actions -->
     <mat-card-actions>

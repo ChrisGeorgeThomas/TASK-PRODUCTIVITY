@@ -1,18 +1,202 @@
 :host {
-  display: flex !important;
-  flex-direction: column !important;
-  height: 100% !important;
-  font-family: "Roboto", sans-serif !important;
-  background-color: #f5f5f5 !important;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+:root {
+  --bg: linear-gradient(135deg, #f0f4ff 0%, #fff5e6 100%);
+  --surface: #ffffff;
+  --card-shadow: 0 8px 24px rgba(0,0,0,0.08);
+  --text-primary: #1a1a2e;
+  --muted: #6c757d;
+  --primary: #667eea;
+  --primary-light: #a8c5ff;
+  --accent: #f97316;
+  --accent-light: #fed7aa;
+  --success: #10b981;
+  --success-light: #d1fae5;
+  --warn: #ef4444;
+  --warn-light: #fee2e2;
+  --info: #3b82f6;
+  --info-light: #dbeafe;
+  --glass: rgba(255,255,255,0.7);
+  --trans: 200ms ease-in-out;
+}
+
+.dark-theme {
+  --bg: linear-gradient(135deg, #0f1729 0%, #1a1f3a 100%);
+  --surface: #0d1520;
+  --card-shadow: 0 8px 32px rgba(102, 126, 234, 0.15);
+  --text-primary: #e8ecf1;
+  --muted: #9ca3af;
+  --primary: #7c8ff5;
+  --primary-light: #c7d2ff;
+  --accent: #fb923c;
+  --accent-light: #fed7aa;
+  --glass: rgba(10,20,40,0.4);
 }
 
 app-navbar {
-  flex-shrink: 0 !important;
-  display: block !important;
+  flex-shrink: 0;
+  display: block;
 }
 
 router-outlet {
-  flex: 1 !important;
-  display: block !important;
-  overflow: auto !important;
+  flex: 1;
+  display: block;
+  overflow-y: auto;
+  background: var(--bg);
+  color: var(--text-primary);
+  transition: background-color var(--trans), color var(--trans);
+}
+
+/* Global Material Overrides */
+::ng-deep .mdc-button {
+  text-transform: none;
+}
+
+::ng-deep .mdc-button__label {
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+/* Material Card Styling */
+::ng-deep mat-card {
+  border-radius: 12px;
+  box-shadow: var(--card-shadow) !important;
+  background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(102,126,234,0.05) 100%) !important;
+  transition: box-shadow var(--trans), background var(--trans), transform var(--trans);
+}
+
+/* Material Form Field Styling */
+::ng-deep .mat-mdc-form-field {
+  width: 100%;
+}
+
+::ng-deep .mat-mdc-form-field-label {
+  font-size: 14px;
+}
+
+/* Material Tooltip Styling */
+::ng-deep .mat-mdc-tooltip {
+  font-size: 12px;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f5f5f5;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #ddd;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #bbb;
+}
+
+/* Snackbar Styling */
+::ng-deep .mdc-snackbar {
+  border-radius: 8px;
+}
+
+::ng-deep .mdc-snackbar__surface {
+  background-color: #323232 !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3) !important;
+}
+
+::ng-deep .mdc-snackbar__label {
+  color: #fff !important;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+::ng-deep .mdc-button--text.mdc-snackbar__action {
+  color: #4fc3f7 !important;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 8px 16px !important;
+}
+
+::ng-deep .mdc-button--text.mdc-snackbar__action:hover {
+  background-color: rgba(79, 195, 247, 0.08) !important;
+}
+
+/* Button Ripple Enhancement */
+::ng-deep .mdc-button__ripple {
+  border-radius: inherit;
+}
+
+::ng-deep .mdc-icon-button__ripple {
+  border-radius: 50%;
+}
+
+/* Button Hover Animation */
+::ng-deep .mat-mdc-button {
+  transition: transform 150ms ease, box-shadow 150ms ease !important;
+}
+
+::ng-deep .mat-mdc-button:active {
+  transform: scale(0.98);
+}
+
+::ng-deep .mat-mdc-raised-button {
+  background: linear-gradient(135deg, var(--primary), #667eea) !important;
+  color: white !important;
+}
+
+/* Status Badges */
+::ng-deep .status-pending {
+  background: linear-gradient(135deg, #fed7aa 0%, #fdba74 100%) !important;
+  color: #92400e !important;
+}
+
+::ng-deep .status-in-progress {
+  background: linear-gradient(135deg, #dbeafe 0%, #93c5fd 100%) !important;
+  color: #0c4a6e !important;
+}
+
+::ng-deep .status-completed {
+  background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%) !important;
+  color: #065f46 !important;
+}
+
+/* Priority Badges */
+::ng-deep .priority-high {
+  background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%) !important;
+  color: #7f1d1d !important;
+}
+
+::ng-deep .priority-medium {
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%) !important;
+  color: #78350f !important;
+}
+
+::ng-deep .priority-low {
+  background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%) !important;
+  color: #082f49 !important;
+}
+
+::ng-deep .mat-mdc-icon-button {
+  transition: transform 200ms ease !important;
+}
+
+::ng-deep .mat-mdc-icon-button:hover {
+  transform: scale(1.08);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  :host {
+    height: 100%;
+  }
 }

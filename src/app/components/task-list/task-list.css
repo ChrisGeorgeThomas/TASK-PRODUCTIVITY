@@ -1,40 +1,25 @@
 .task-list-container {
-  max-width: 1200px;
-  margin: 32px auto;
-  padding: 0 16px;
-}
-
-mat-card {
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-}
-
-mat-card-header {
-  margin-bottom: 24px;
-  padding-bottom: 16px;
-  border-bottom: 1px solid #eee;
-}
-
-mat-card-title {
-  font-size: 28px;
-  font-weight: 600;
-  margin: 0;
-}
-
-mat-card-subtitle {
-  margin-top: 8px;
-  color: #666;
-  font-size: 14px;
+      padding: 28px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
 }
 
 .filter-section {
-  margin-bottom: 24px;
   display: flex;
   gap: 16px;
-  align-items: center;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+
+.search-field {
+  flex: 1;
+  min-width: 250px;
 }
 
 .table-container {
   overflow-x: auto;
+  margin: 20px 0;
 }
 
 .tasks-table {
@@ -42,65 +27,130 @@ mat-card-subtitle {
   border-collapse: collapse;
 }
 
+.tasks-table tr {
+      border-bottom: 1px solid #e0e0e0;
+      transition: background-color 0.2s ease;
+    }
+
+    .tasks-table tr:hover {
+  background: linear-gradient(90deg, rgba(102,126,234,0.05), rgba(249,115,22,0.03));
+  transform: translateY(-2px);
+  box-shadow: inset 0 1px 4px rgba(102,126,234,0.1);
+}
+
 .tasks-table th {
-  background-color: #f5f5f5;
-  font-weight: 600;
-  padding: 16px;
-  text-align: left;
-  border-bottom: 2px solid #ddd;
+      background-color: transparent;
+      font-weight: 600;
+      padding: 16px;
+      text-align: left;
+      color: var(--muted);
 }
 
 .tasks-table td {
   padding: 16px;
-  border-bottom: 1px solid #eee;
-}
-
-.tasks-table tr:hover {
-  background-color: #fafafa;
+  vertical-align: middle;
 }
 
 .description {
-  font-size: 12px;
-  color: #999;
   margin: 4px 0 0 0;
-  max-width: 200px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  font-size: 12px;
+  color: #666;
+  font-weight: normal;
 }
 
 .priority-badge {
   display: inline-block;
-  padding: 4px 12px;
-  border-radius: 4px;
+  padding: 6px 12px;
+  border-radius: 6px;
   color: white;
   font-size: 12px;
-  font-weight: 500;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  transition: transform var(--trans), box-shadow var(--trans);
+}
+
+.priority-badge:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.priority-low {
+  background: linear-gradient(135deg, #c8e6c9 0%, #81c784 100%) !important;
+  color: #1b5e20 !important;
+}
+
+.priority-medium {
+  background: linear-gradient(135deg, #ffe0b2 0%, #ffb74d 100%) !important;
+  color: #e65100 !important;
+}
+
+.priority-high {
+  background: linear-gradient(135deg, #ffcdd2 0%, #ef5350 100%) !important;
+  color: #b71c1c !important;
+}
+
+.overdue-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+  color: #7f1d1d;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  margin-top: 4px;
+  border: 1px solid #fca5a5;
+}
+
+.overdue-badge mat-icon {
+  font-size: 14px;
+  width: 14px;
+  height: 14px;
 }
 
 .no-tasks {
-  text-align: center;
-  padding: 48px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 20px;
+      text-align: center;
+      background: var(--glass);
+      border-radius: 12px;
+      min-height: 320px;
 }
 
 .empty-icon {
-  font-size: 64px;
-  width: 64px;
-  height: 64px;
-  color: #ccc;
-  margin: 0 auto 16px;
+      font-size: 76px;
+      width: 76px;
+      height: 76px;
+      color: var(--muted);
+      margin-bottom: 18px;
 }
 
 .no-tasks p {
+  color: #999;
   font-size: 16px;
-  color: #666;
-  margin-bottom: 24px;
+  margin: 16px 0;
 }
 
-button[mat-icon-button] {
-  margin: 0 4px;
-}
+/* Responsive Design */
+@media (max-width: 768px) {
+  .filter-section {
+    flex-direction: column;
+  }
 
-mat-chip {
-  margin: 0;
+  .search-field {
+    min-width: 100%;
+  }
+
+  .tasks-table {
+    font-size: 14px;
+  }
+
+  .tasks-table th,
+  .tasks-table td {
+    padding: 12px 8px;
+  }
 }

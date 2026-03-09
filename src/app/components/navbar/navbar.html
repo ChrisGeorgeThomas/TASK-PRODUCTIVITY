@@ -9,4 +9,8 @@
   <button mat-button routerLink="/add-task">
     <mat-icon>add_task</mat-icon> Add Task
   </button>
+
+  <button mat-icon-button aria-label="Toggle theme" (click)="toggleTheme()" [title]="isDark ? 'Switch to light' : 'Switch to dark'">
+    <mat-icon>{{ isDark ? 'light_mode' : 'dark_mode' }}</mat-icon>
+  </button>
 </mat-toolbar>

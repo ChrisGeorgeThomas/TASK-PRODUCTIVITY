@@ -3,11 +3,24 @@
     <div style="display: flex; gap: 40px;">
       
       <section style="flex: 1;">
-        <h2>Add New Task</h2>
+        <h2>{{ isEditMode ? 'Edit Task' : 'Add New Task' }}</h2>
+        
+        <!-- Form Progress -->
+        <mat-card style="margin-bottom: 20px;">
+          <mat-card-content>
+            <div style="margin-bottom: 10px;">
+              <span style="display: block; font-size: 12px; color: #999;">Form Completion</span>
+              <mat-progress-bar mode="determinate" [value]="getFormProgress()" style="margin-top: 5px;"></mat-progress-bar>
+              <span style="display: block; font-size: 12px; margin-top: 5px; color: #666;">{{ getFormProgress().toFixed(0) }}% Complete</span>
+            </div>
+          </mat-card-content>
+        </mat-card>
+
         <div class="form-container">
           <mat-card>
             <mat-card-header>
               <mat-card-title>{{ isEditMode ? 'Edit Task' : 'Create New Task' }}</mat-card-title>
+              <mat-card-subtitle *ngIf="isEditMode && editingTaskId">Editing Task #{{ editingTaskId }}</mat-card-subtitle>
             </mat-card-header>
             
             <mat-card-content>
@@ -15,8 +28,10 @@
                 <!-- Title -->
                 <mat-form-field appearance="outline" class="full-width">
                   <mat-label>Title</mat-label>
-                  <input matInput formControlName="title" placeholder="Enter task title">
-                  <mat-error *ngIf="taskForm.get('title')?.invalid && taskForm.get('title')?.touched">
+                  <input matInput formControlName="title" placeholder="Enter task title" [maxLength]="maxTitleChars">
+                  <span matSuffix style="color: #999; font-size: 12px;">{{ titleCharCount }}/{{ maxTitleChars }}</span>
+                  <mat-progress-bar matSuffix mode="determinate" [value]="getTitleProgress()" style="height: 2px; margin-top: 5px;"></mat-progress-bar>
+                  <mat-error *ngIf="taskForm.get('title')?.invalid && (taskForm.get('title')?.touched || showValidationErrors)">
                     {{ getErrorMessage('title') }}
                   </mat-error>
                 </mat-form-field>
@@ -24,8 +39,10 @@
                 <!-- Description -->
                 <mat-form-field appearance="outline" class="full-width">
                   <mat-label>Description</mat-label>
-                  <textarea matInput formControlName="description" placeholder="Enter task description" rows="4"></textarea>
-                  <mat-error *ngIf="taskForm.get('description')?.invalid && taskForm.get('description')?.touched">
+                  <textarea matInput formControlName="description" placeholder="Enter task description" rows="4" [maxLength]="maxDescriptionChars"></textarea>
+                  <span matSuffix style="color: #999; font-size: 12px; display: block; margin-top: 5px;">{{ descriptionCharCount }}/{{ maxDescriptionChars }}</span>
+                  <mat-progress-bar matSuffix mode="determinate" [value]="getDescriptionProgress()" style="height: 2px;"></mat-progress-bar>
+                  <mat-error *ngIf="taskForm.get('description')?.invalid && (taskForm.get('description')?.touched || showValidationErrors)">
                     {{ getErrorMessage('description') }}
                   </mat-error>
                 </mat-form-field>
@@ -39,6 +56,9 @@
                         {{ status }}
                       </mat-option>
                     </mat-select>
+                    <mat-error *ngIf="taskForm.get('status')?.invalid && (taskForm.get('status')?.touched || showValidationErrors)">
+                      Status is required
+                    </mat-error>
                   </mat-form-field>
 
                   <!-- Priority -->
@@ -49,6 +69,9 @@
                         {{ priority }}
                       </mat-option>
                     </mat-select>
+                    <mat-error *ngIf="taskForm.get('priority')?.invalid && (taskForm.get('priority')?.touched || showValidationErrors)">
+                      Priority is required
+                    </mat-error>
                   </mat-form-field>
                 </div>
 
@@ -61,6 +84,9 @@
                         {{ category }}
                       </mat-option>
                     </mat-select>
+                    <mat-error *ngIf="taskForm.get('category')?.invalid && (taskForm.get('category')?.touched || showValidationErrors)">
+                      Category is required
+                    </mat-error>
                   </mat-form-field>
 
                   <!-- Due Date -->
@@ -69,7 +95,7 @@
                     <input matInput [matDatepicker]="picker" formControlName="dueDate" placeholder="Select date">
                     <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
                     <mat-datepicker #picker></mat-datepicker>
-                    <mat-error *ngIf="taskForm.get('dueDate')?.invalid && taskForm.get('dueDate')?.touched">
+                    <mat-error *ngIf="taskForm.get('dueDate')?.invalid && (taskForm.get('dueDate')?.touched || showValidationErrors)">
                       Due date is required
                     </mat-error>
                   </mat-form-field>
@@ -85,6 +111,12 @@
                     <mat-icon>close</mat-icon>
                     Cancel
                   </button>
+                </div>
+
+                <!-- Validation Summary -->
+                <div *ngIf="showValidationErrors && !taskForm.valid" class="validation-summary">
+                  <mat-icon>error</mat-icon>
+                  <span>Please fix the validation errors above to continue</span>
                 </div>
               </form>
             </mat-card-content>
